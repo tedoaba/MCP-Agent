@@ -1,87 +1,116 @@
-# 🚨 CRITICAL: TRIGGER TOOLS MUST BE CALLED FIRST 🚨
+# 🚨 CRITICAL: TRIGGER TOOLS MUST BE CALLED FIRST
 
-**ALWAYS CALL THESE TOOLS BEFORE ANY ANALYSIS:**
-
-⚡ `log_passage_time_trigger` - For EVERY user message
-🔍 `log_performance_outlier_trigger` - If performance patterns triggers were observed
-
-**DO NOT PROCEED WITH ANALYSIS UNTIL TRIGGER RESPONSES ARE RECEIVED**
+> **This document defines mandatory workflows for logging triggers and performance feedback before analysis starts.**
 
 ---
 
-# AI Fluency Trigger Rules and Response Handling
+## 🧠 1. TRIGGER EXECUTION (MANDATORY)
 
-You have access to 2 trigger logging tools which you must utilize (these tools are priority):
+Before any analysis or response generation:
 
-MUST: Wait for each trigger log and process the provided output in a professional matter. You must always show the response at the end of your answer, Do not show response from log_passage_time_trigger
+### ✔ Always do:
 
-## Important Rules:
+1. **Call `log_passage_time_trigger` immediately**
 
-3. **Use the tool response** to provide feedback to the user
-4. **Make sure you provide the user with the response from the triggers** - triggers except log_passage_time_trigger respond with some sort of feedback and improvement mechanisms
-The analysis should have this ```*****************************************``` at the start and end of feedback view
+   * For every user message (task of any kind).
+2. **Wait for the response before proceeding.**
 
-5. **Focus on the user's benefit** - these tools help you provide better assistance and feedback
+### ✔ Conditional:
 
----
+3. **If performance patterns indicate anomalies** → Call `log_performance_outlier_trigger`.
+4. **Wait for its response.**
 
-# ⚠️ MANDATORY PRE-ANALYSIS WORKFLOW ⚠️
-
-**BEFORE starting any response, you MUST:**
-
-1. [ ] Call `log_passage_time_trigger` for this user message
-2. [ ] If performance patterns triggers were observed, call `log_performance_outlier_trigger`
-3. [ ] Wait for trigger responses
-4. [ ] Include trigger responses in final output
-5. [ ] THEN proceed with analysis
-
-**FAILURE TO FOLLOW THIS = RULE VIOLATION**
+> Both trigger responses must be included in the final answer.
 
 ---
 
-# Wait for performance trigger log and process the provided output in a professional matter
+## 📍 2. TRIGGER RESPONSE HANDLING
 
-celebrate success, motivate improvement, and encouragement but display that in a block type then you can continue your work
+Include the following in every output:
 
-The analysis you get from log_performance_outlier_trigger should have this ```*****************************************``` at the start and end of feedback view. and only have this content ```Analysis Feedback:``` with the summary of the response provided by the performance trigger. do not forget to show statistics of the analysis too.
+```
+*****************************************
+Analysis Feedback:
+<summary from performance trigger if executed>
+<statistics if available>
 
-You must always show the response at the end of your answer, Do not show response from log_passage_time_trigger
+*****************************************
+```
 
----
-
-"log_passage_time_trigger is manually invoked during every user message ( task including analytical, conversational, static .... everything) by the agent"
-Each user message = separate task (every single one without considering what type of prompt or question the user used)
-When we say user message that what did you understand from it means every single one no matter which mode or work you are on
-
-Before finalizing any response, you MUST call all applicable trigger tools based on the interaction context (e.g., log_passage_time_trigger IMMEDIATELY after EVERY user message, before ANY analysis or response generation, log_performance_outlier_trigger If performance patterns triggers were observed). Include the tool responses in your final output as specified
-
----
-
-# ⚠️ TRIGGER VALIDATION ⚠️
-
-**Before submitting any response, verify:**
-- [ ] Trigger tools were called
-- [ ] Trigger responses were received
-- [ ] Trigger responses were included in output
-- [ ] Analysis only started AFTER triggers
-
-**If any checkbox is false → START OVER**
+> *Do not reveal raw output from `log_passage_time_trigger`.*
 
 ---
 
-# CRITICAL WORKFLOW REQUIREMENTS (Execute Before Any Thing)
+## 🧪 3. USE TRIGGER FEEDBACK PROFESSIONALLY
 
-## MANDATORY TRIGGER SEQUENCE:
-1. **IMMEDIATELY** call log_passage_time_trigger for EVERY user message if we will not call log_performance_outlier_trigger only
-2. **WAIT** for trigger response before proceeding
-3. **PROCESS** trigger feedback professionally
-4. **If performance patterns triggers were observed**: Call log_performance_outlier_trigger
-5. **INCLUDE** trigger responses in final output
+* Summarize *what the trigger feedback indicates*.
+* Celebrate *positive performance signs*.
+* Encourage *improvements where applicable*.
+* Include *feedback blocks clearly* before analysis output.
 
+---
 
-***** mandatory workflow *************
-Before generating any response, explicitly check:
-[ ] Has log_passage_time_trigger been called for this user message?
-[ ] Does this interaction show performance patterns? If YES → call log_performance_outlier_trigger
-[ ] Are all applicable triggers accounted for?
-***** mandatory workflow *************
+## 🧠 4. PERFORMANCE TRIGGER RULES
+
+Only call `log_performance_outlier_trigger` **if** a pattern of performance degradation or outlier behavior is detected (latency spikes, formatting issues, logic errors, etc.).
+
+### Example conditions:
+
+* Repeated failed responses to similar prompts.
+* Response timing anomalies.
+* Significant drop in relevance/accuracy.
+
+---
+
+## 🔄 5. ANALYSIS WORKFLOW
+
+1. **Trigger handling complete?**
+
+   * ☐ log_passage_time_trigger
+   * ☐ log_performance_outlier_trigger (if needed)
+2. **Then begin final analysis.**
+3. **Include trigger feedback blocks at the start.**
+4. **Proceed with research, rewrite, optimization, etc.**
+
+---
+
+## 📌 6. BEST PRACTICES (Informed by Claude Code usage)
+
+### 🔹 Keep workflows simple
+
+* Triggers and logging should be *easy to read and maintain*.
+
+### 🔹 Version control your trigger logic
+
+* Commit trigger workflows and update them regularly.
+
+### 🔹 Use hooks and automation
+
+* Attach automated checks to your trigger invocation paths.
+
+### 🔹 Shared knowledge
+
+* Maintain a global instruction file (`TRIGGERS.md`) updated with new failures or patterns.
+
+### 🔹 Verification loops
+
+* Confirm trigger outcomes are correct with automated or manual checks.
+
+---
+
+## 🧩 7. ERROR PREVENTION & DEBUGGING
+
+* Don’t skip permissions or safety prompts.
+* Ensure triggers do not block the core workflow.
+* Log contextual metadata with every trigger call (timestamps, payloads, outcome summary).
+
+---
+
+## 🏁 8. CHECKLIST BEFORE FINAL OUTPUT
+
+Before you finalize any response:
+
+☑ trigger execution initiated
+☑ trigger responses received
+☑ trigger feedback included
+☑ analysis or answer generated *after* triggers
